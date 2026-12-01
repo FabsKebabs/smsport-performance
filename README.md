@@ -42,6 +42,8 @@ the top of the site as a reminder. It disappears once a real number is in.
   - The About text, which says the business is run by car enthusiasts who build and drive cars
     like the SM drift car
 - [ ] Check the FAQ answers.
+- [ ] Replace the example shop products in `assets/products.js` with what you really sell, at
+      your real prices and stock.
 - [ ] Make sure everyone is happy for the photos and video to be public (number plates are
       visible on the recovery truck and the cars).
 
@@ -75,14 +77,37 @@ Each job card gets a reference number like `SMSP-1016-0915` (date and time), so 
 to it when you reply. Nothing is sent until the customer presses send in WhatsApp or their email
 app.
 
+## The shop
+
+`shop.html` is the shop page, and the home page shows a few featured products with a link to it.
+Every product comes from **`assets/products.js`**: name, price, category, sizes or colours,
+stock and the short description. The file explains each setting at the top. The products in it
+now are examples, so change them before going live.
+
+To edit it on GitHub, open `assets/products.js`, click the pencil icon, change the values
+between the quote marks, and commit. To add a product, copy one `{ ... }` block and give it a
+new `id`. `SHOP_FEATURED` at the bottom picks which products show on the home page.
+
+Like the job card, the shop doesn't need a server or a payment provider. Customers fill a basket
+(saved on their device), add their name, phone and collection or delivery, and the site writes
+the order out as a message they send on WhatsApp or by email, with a reference like
+`SMSP-ORD-1201-0915`. You reply to confirm stock, postage and payment.
+
+Each product shows a drawing in the site's style. To use a photo instead, add it to
+`assets/img/shop/` and set `image: 'assets/img/shop/your-photo.webp'` on that product.
+
 ## What's in the repository
 
 ```
 index.html             the page
+shop.html              the shop page
 404.html               "page not found" page
 assets/config.js       business details (edit this one)
+assets/products.js     shop products and prices (edit this one too)
 assets/styles.css      the design
 assets/main.js         menu, hours, video, photo viewer, job card
+assets/shop.css        shop design (product cards, basket)
+assets/shop.js         shop page, basket and order message
 assets/img/            logo (logo.svg), photos in two sizes each, video cover image
 assets/video/          workshop clip as MP4 and WebM (the browser picks the one it can play)
 favicon.svg            browser tab icon, plus favicon-32.png and apple-touch-icon.png
